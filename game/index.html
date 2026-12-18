@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Duel — a card duel by lantern light</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ======================= the table ======================= -->
+  <main id="table" aria-label="Card table">
+    <div id="table-glow" aria-hidden="true"></div>
+
+    <!-- rival zone: portrait, huge life total, face-down hand -->
+    <section id="enemy-zone" class="zone">
+      <div class="hero" id="enemy-hero" data-target="enemy-hero" role="button"
+           aria-label="Rival hero" title="Rival hero"></div>
+      <div id="enemy-hand" class="back-hand" aria-label="Rival hand (face down)"></div>
+      <div class="deck-pile" id="enemy-deck" aria-label="Rival deck"></div>
+    </section>
+
+    <!-- rival board -->
+    <section id="enemy-board" class="board" aria-label="Rival minions"></section>
+
+    <!-- centre strip: turn banner + hint line -->
+    <div id="midline">
+      <span id="turn-banner">YOUR TURN</span>
+      <span id="hint">Click a glowing card to play it.</span>
+      <span id="combo-badge" class="hidden"></span>
+    </div>
+
+    <!-- your board -->
+    <section id="player-board" class="board" aria-label="Your minions"></section>
+
+    <!-- your zone: portrait, huge life + energy, fanned hand, deck -->
+    <section id="player-zone" class="zone">
+      <div class="hero" id="player-hero" data-target="player-hero" role="button"
+           aria-label="Your hero" title="Your hero"></div>
+      <div id="player-hand" aria-label="Your hand"></div>
+      <div class="deck-pile" id="player-deck" aria-label="Your deck"></div>
+    </section>
+
+    <div id="floaters" aria-hidden="true"></div>
+  </main>
+
+  <!-- ======================= side rail ======================= -->
+  <aside id="rail">
+    <div id="rail-logo">🏮 LANTERNFALL<span>DUEL</span></div>
+    <div id="rail-turn">Turn 1 · Cozy</div>
+    <button id="btn-end" type="button">END TURN ▶<small>E</small></button>
+    <div id="rail-buttons">
+      <button id="btn-mute" type="button" title="Mute (M)">🔊 Sound</button>
+      <button id="btn-menu" type="button" title="Menu (Esc)">☰ Menu</button>
+    </div>
+    <h3>Battle log</h3>
+    <ol id="log" aria-live="polite"></ol>
+    <div id="rail-stats"></div>
+    <p id="rail-keys">1–8 pick card · Enter play<br>Q pick attacker · Tab target<br>E end turn · M mute · Esc menu</p>
+  </aside>
+
+  <!-- ======================= title sheet ======================= -->
+  <div id="title-screen" class="sheet">
+    <div class="title-inner">
+      <div id="title-heroes" aria-hidden="true"></div>
+      <h1>LANTERNFALL <span>DUEL</span></h1>
+      <p class="tagline">A one-on-one card duel by lantern light. Spend energy,
+        summon ember pups and aurora dragons, and bring the rival's
+        <b>life total to zero</b> before yours goes dark.</p>
+      <div id="title-fan" aria-hidden="true"></div>
+      <div class="difficulty-row" role="group" aria-label="Difficulty">
+        <button type="button" data-diff="cozy">🌸 Cozy<small>Pip the Imp · 26 life</small></button>
+        <button type="button" data-diff="standard">⭐ Standard<small>Warden Vex · 30 life</small></button>
+        <button type="button" data-diff="sharp">🔥 Sharp<small>Queen Morvane · 34 life</small></button>
+      </div>
+      <button id="btn-play" type="button">▶ &nbsp;START THE DUEL</button>
+      <p class="howto">Click a glowing card to play it · click a ready minion, then a target, to attack<br>
+        Keys: 1–8 pick card · Enter play · Q attacker · Tab target · E end turn · M mute</p>
+      <p id="title-record"></p>
+    </div>
+  </div>
+
+  <!-- ======================= pause / menu sheet ======================= -->
+  <div id="pause-screen" class="sheet hidden">
+    <div class="card-sheet">
+      <h2>Paused</h2>
+      <p>The lanterns hold their breath.</p>
+      <button id="btn-resume" type="button">▶ Keep duelling</button>
+      <button id="btn-restart" type="button" class="ghost">↻ Restart duel</button>
+      <button id="btn-concede" type="button" class="ghost danger">🏳 Concede</button>
+      <button id="btn-menu-pause" type="button" class="ghost">☰ Title screen</button>
+    </div>
+  </div>
+
+  <!-- ======================= end sheet ======================= -->
+  <div id="end-screen" class="sheet hidden">
+    <div class="card-sheet end-sheet">
+      <div id="end-confetti" aria-hidden="true"></div>
+      <h2 id="end-title">VICTORY!</h2>
+      <div id="end-stars">★★★</div>
+      <p id="end-summary"></p>
+      <div id="end-stats"></div>
+      <div class="end-buttons">
+        <button id="btn-again" type="button">▶ Duel again</button>
+        <button id="btn-menu-end" type="button" class="ghost">☰ Title screen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden" role="status"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
